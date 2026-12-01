@@ -17,3 +17,7 @@ Thumbs.db
 # Local configuration and secrets — only the .example template is tracked
 .env
 password
+
+.secrets.baseline
+docs/codebase-notes.md
+docs/superpowers/
