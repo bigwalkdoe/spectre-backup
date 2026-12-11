@@ -20,7 +20,7 @@ Role is auto-detected if not specified: a graphical session means workstation, o
 Already running the original single-machine install? See [`docs/migration-guide.md`](docs/migration-guide.md).
 
 Upgrading from the old `fedora-back-up` name? The installer migrates a legacy
-install automatically — see [Renaming from fedora-back-up to spectre-backup](docs/migration-guide.md#renaming-from-fedora-back-up-to-spectre-backup).
+install automatically, see [Renaming from fedora-back-up to spectre-backup](docs/migration-guide.md#renaming-from-fedora-back-up-to-spectre-backup).
 
 ## Architecture
 
@@ -40,7 +40,7 @@ install automatically — see [Renaming from fedora-back-up to spectre-backup](d
                      (small, irreplaceable scope only)
 ```
 
-Dual-repository design: the local repository holds everything; the offsite repository carries only what fits your quota and cannot be regenerated (SSH/GPG keys, dotfiles, system config). A broken offsite remote degrades gracefully — the local backup still runs.
+Dual-repository design: the local repository holds everything; the offsite repository carries only what fits your quota and cannot be regenerated (SSH/GPG keys, dotfiles, system config). A broken offsite remote degrades gracefully, the local backup still runs.
 
 ## Requirements
 
@@ -58,7 +58,7 @@ cd spectre-backup
 # Workstation (default if a desktop session is detected)
 ./scripts/spectre-backup-install.sh --role=workstation
 
-# Server (system systemd service, runs as root — install with sudo)
+# Server (system systemd service, runs as root, install with sudo)
 sudo ./scripts/spectre-backup-install.sh --role=server
 ```
 
@@ -208,7 +208,7 @@ journalctl -u spectre-backup.service -f
 ## Troubleshooting
 
 **`repository is already locked`**
-A run was interrupted (machine slept or was shut down mid-backup) and left a lock behind. Every backup and prune now heals stale locks before it starts — `restic unlock`, which removes only locks whose owning process is gone, so a backup that is genuinely running is never disturbed. If you want to clear them by hand:
+A run was interrupted (machine slept or was shut down mid-backup) and left a lock behind. Every backup and prune now heals stale locks before it starts, `restic unlock`, which removes only locks whose owning process is gone, so a backup that is genuinely running is never disturbed. If you want to clear them by hand:
 
 ```bash
 restic -r <repository> unlock
@@ -222,7 +222,7 @@ rclone lsd spectre-backup:
 ```
 
 **"Backup Degraded" notification**
-The offsite remote was unreachable, so only the local repository was updated — the local backup is complete and intact. Confirm with `spectre-backup.sh --health` once the remote is back, then run `spectre-backup.sh` to catch the offsite leg up.
+The offsite remote was unreachable, so only the local repository was updated, the local backup is complete and intact. Confirm with `spectre-backup.sh --health` once the remote is back, then run `spectre-backup.sh` to catch the offsite leg up.
 
 ## Disaster recovery workflow
 
@@ -325,7 +325,7 @@ All operations are safe to run repeatedly:
     spectre-backup-common.sh
 ```
 
-The installer itself is not copied to `~/.local/bin/` — run it from the repo checkout.
+The installer itself is not copied to `~/.local/bin/`, run it from the repo checkout.
 
 ## Testing
 
@@ -344,4 +344,4 @@ CI runs the same suite on Ubuntu and Fedora for every push and pull request.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
