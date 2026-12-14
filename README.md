@@ -1,10 +1,38 @@
 # spectre-backup
 
-[![tests](https://github.com/bigwalkdoe/spectre-backup/actions/workflows/tests.yml/badge.svg)](https://github.com/bigwalkdoe/spectre-backup/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Tests](https://github.com/bigwalkdoe/spectre-backup/actions/workflows/tests.yml/badge.svg)](https://github.com/bigwalkdoe/spectre-backup/actions/workflows/tests.yml)
+[![Shell](https://img.shields.io/badge/Made_with-Bash-4EAA25?logo=gnubash&logoColor=white)](#testing)
 
 Encrypted, automated, versioned backup platform for Linux workstations and servers.
 
-**Target: New machine → Fully operational in under 2 hours**
+**Target:** new machine to fully operational in under 2 hours.
+
+## Contents
+
+- [Features](#features)
+- [Supported platforms](#supported-platforms)
+- [Architecture](#architecture)
+- [Requirements](#requirements)
+- [Quick start](#quick-start)
+- [Configuration](#configuration)
+- [Usage](#usage)
+- [Scheduled backups](#scheduled-backups)
+- [Troubleshooting](#troubleshooting)
+- [Disaster recovery](#disaster-recovery)
+- [Security](#security)
+- [Testing](#testing)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Features
+
+- **Encrypted backups:** Restic repository encryption (AES-256).
+- **Dual repository design:** local full-scope repo + selective offsite sync.
+- **Automated scheduling:** systemd timer/service (user or system mode).
+- **Restore and verification:** snapshot restore, dry-run, integrity checks.
+- **Retention management:** automated prune policy.
+- **Role-aware install:** workstation and server modes for Fedora and Ubuntu.
 
 ## Supported platforms
 
@@ -19,8 +47,7 @@ Role is auto-detected if not specified: a graphical session means workstation, o
 
 Already running the original single-machine install? See [`docs/migration-guide.md`](docs/migration-guide.md).
 
-Upgrading from the old `fedora-back-up` name? The installer migrates a legacy
-install automatically, see [Renaming from fedora-back-up to spectre-backup](docs/migration-guide.md#renaming-from-fedora-back-up-to-spectre-backup).
+Upgrading from the old `fedora-back-up` name? The installer migrates a legacy install automatically; see [Renaming from fedora-back-up to spectre-backup](docs/migration-guide.md#renaming-from-fedora-back-up-to-spectre-backup).
 
 ## Architecture
 
@@ -40,7 +67,7 @@ install automatically, see [Renaming from fedora-back-up to spectre-backup](docs
                      (small, irreplaceable scope only)
 ```
 
-Dual-repository design: the local repository holds everything; the offsite repository carries only what fits your quota and cannot be regenerated (SSH/GPG keys, dotfiles, system config). A broken offsite remote degrades gracefully, the local backup still runs.
+Dual-repository design: the local repository holds everything; the offsite repository carries only what fits your quota and cannot be regenerated (SSH/GPG keys, dotfiles, system config). A broken offsite remote degrades gracefully; the local backup still runs.
 
 ## Requirements
 
@@ -48,7 +75,7 @@ Dual-repository design: the local repository holds everything; the offsite repos
 - Google Drive account (or any rclone-supported storage)
 - `sudo` access for initial package installation
 
-## Quick Install
+## Quick start
 
 ```bash
 # Clone the repository
@@ -64,7 +91,7 @@ sudo ./scripts/spectre-backup-install.sh --role=server
 
 The installer will:
 
-1. Detect distro (Fedora → `dnf`, Ubuntu → `apt`)
+1. Detect distro (Fedora -> `dnf`, Ubuntu -> `apt`)
 2. Install packages: `restic`, `rclone`, `jq`
 3. Create configuration (role- and distro-specific scopes)
 4. Guide you through rclone offsite storage authentication
@@ -73,11 +100,11 @@ The installer will:
 7. Install systemd service and timer (user service for workstations, system service for servers)
 8. Offer to run a test backup
 
-## Configuration layout
+## Configuration
 
 Workstations install config to `~/.config/spectre-backup/`. Servers install to `/etc/spectre-backup/`.
 
-```
+```text
 ~/.config/spectre-backup/          (workstation)
 /etc/spectre-backup/               (server)
     .env             # Environment configuration
@@ -89,23 +116,17 @@ Workstations install config to `~/.config/spectre-backup/`. Servers install to `
 
 Config is selected by role and distro: `config/<role>/<distro>/`. Falls back to `config/defaults/` when no match exists.
 
-## Common flags
-
-All scripts accept `--help`, `--version`, `--quiet`, `--debug` (alias `--trace`),
-and `--env` (print resolved configuration).
-
-- `spectre-backup.sh`: `--health [--json]`, `--no-prune`, `--no-notify`,
-  `--list`/`--list-local`, `--count`/`--count-local`, `--password-file=PATH`,
-  `--role=R`, `--json`, `--trace`.
-- `spectre-backup-restore.sh`: `--list`, `--snapshot=<id>`, `--dry-run`,
-  `--local`, `--yes`/`-y`, `--target=DIR`, `--verify`, `--password-file=PATH`.
-- `spectre-backup-verify.sh`: `--full`, `--json`, `--password-file=PATH`.
-- `spectre-backup-prune.sh`: `--dry-run`, `--no-notify`, `--json`,
-  `--password-file=PATH`.
-- `spectre-backup-install.sh`: `--role=`, `--bin-only`, `--skip-test`,
-  `--no-migrate`, `--force`, `--repo=URL`, `--quiet`, `--debug`.
-
 ## Usage
+
+### Common flags
+
+All scripts accept `--help`, `--version`, `--quiet`, `--debug` (alias `--trace`), and `--env` (print resolved configuration).
+
+- `spectre-backup.sh`: `--health [--json]`, `--no-prune`, `--no-notify`, `--list`/`--list-local`, `--count`/`--count-local`, `--password-file=PATH`, `--role=R`, `--json`, `--trace`.
+- `spectre-backup-restore.sh`: `--list`, `--snapshot=<id>`, `--dry-run`, `--local`, `--yes`/`-y`, `--target=DIR`, `--verify`, `--password-file=PATH`.
+- `spectre-backup-verify.sh`: `--full`, `--json`, `--password-file=PATH`.
+- `spectre-backup-prune.sh`: `--dry-run`, `--no-notify`, `--json`, `--password-file=PATH`.
+- `spectre-backup-install.sh`: `--role=`, `--bin-only`, `--skip-test`, `--no-migrate`, `--force`, `--repo=URL`, `--quiet`, `--debug`.
 
 ### Manual backup
 
@@ -120,14 +141,14 @@ spectre-backup.sh --health          # Human-readable
 spectre-backup.sh --health --json   # Machine-readable JSON
 ```
 
-Exit codes make it suitable for monitoring (cron, systemd OnFailure, uptime checks): `0` = ok, `1` = degraded, `2` = failed.
+Exit codes: `0` = ok, `1` = degraded, `2` = failed.
 
 | Signal | ok | degraded | failed |
 |--------|-----|----------|--------|
-| Local snapshot age | ≤ 26h | > 26h | > 48h |
-| Offsite snapshot age | ≤ 36h | > 36h | > 72h |
-| Local disk free | ≥ 25 GiB | < 25 GiB | < 15 GiB |
-| Offsite quota used | ≤ 85% | > 85% | > 95% |
+| Local snapshot age | <= 26h | > 26h | > 48h |
+| Offsite snapshot age | <= 36h | > 36h | > 72h |
+| Local disk free | >= 25 GiB | < 25 GiB | < 15 GiB |
+| Offsite quota used | <= 85% | > 85% | > 95% |
 
 ### View snapshots
 
@@ -137,21 +158,16 @@ spectre-backup-restore.sh --list
 
 Snapshots are tagged `spectre-backup` plus the role (`workstation` or `server`), for example `restic snapshots --tag server`.
 
-### Restore from latest snapshot
+### Restore
 
 ```bash
+# Restore from latest snapshot
 spectre-backup-restore.sh
-```
 
-### Restore from specific snapshot
-
-```bash
+# Restore from specific snapshot
 spectre-backup-restore.sh --snapshot=<snapshot-id>
-```
 
-### Rehearse a restore
-
-```bash
+# Rehearse a restore
 spectre-backup-restore.sh --snapshot=<snapshot-id> --dry-run
 ```
 
@@ -208,27 +224,30 @@ journalctl -u spectre-backup.service -f
 ## Troubleshooting
 
 **`repository is already locked`**
-A run was interrupted (machine slept or was shut down mid-backup) and left a lock behind. Every backup and prune now heals stale locks before it starts, `restic unlock`, which removes only locks whose owning process is gone, so a backup that is genuinely running is never disturbed. If you want to clear them by hand:
+
+A run was interrupted and left a lock behind. Backup and prune heal stale locks before starting (`restic unlock` removes only locks whose owning process is gone). To clear by hand:
 
 ```bash
 restic -r <repository> unlock
 ```
 
 **Google Drive `rateLimitExceeded` / HTTP 403**
-A transient Google-side quota. The offsite leg retries with backoff and normally completes; repeated occurrences only slow the backup down. Check the remote itself with:
+
+A transient Google-side quota. The offsite leg retries with backoff and normally completes. Check the remote itself with:
 
 ```bash
 rclone lsd spectre-backup:
 ```
 
 **"Backup Degraded" notification**
-The offsite remote was unreachable, so only the local repository was updated, the local backup is complete and intact. Confirm with `spectre-backup.sh --health` once the remote is back, then run `spectre-backup.sh` to catch the offsite leg up.
 
-## Disaster recovery workflow
+The offsite remote was unreachable, so only the local repository was updated. Confirm with `spectre-backup.sh --health` once the remote is back, then run `spectre-backup.sh` to catch the offsite leg up.
+
+## Disaster recovery
 
 When replacing a lost machine:
 
-```
+```text
 1. Install Fedora or Ubuntu (minimal)         ~30 min
 2. Install dependencies                        ~~~~5 min
    Fedora:  sudo dnf install -y restic rclone
@@ -252,7 +271,7 @@ Total:                                    < 2 hours
 | Script | Purpose |
 |--------|---------|
 | `spectre-backup-install.sh` | One-time setup: packages, config, rclone auth, repo init, systemd |
-| `spectre-backup.sh` | Main backup engine: files + DB dumps + containers → Restic |
+| `spectre-backup.sh` | Main backup engine: files + DB dumps + containers -> Restic |
 | `spectre-backup-restore.sh` | Disaster recovery: restore everything from a snapshot |
 | `spectre-backup-verify.sh` | Integrity verification (quick or full) |
 | `spectre-backup-prune.sh` | Enforce retention policy with `restic forget` + `prune` |
@@ -280,7 +299,7 @@ All logs are stored in `~/.local/state/spectre-backup/` (workstations) or `/root
 - Environment templates (`.env.example`) contain no secrets
 - The config directory holding the password is deliberately **excluded** from the offsite backup, so offsite storage access alone cannot unlock your backups
 
-## Custom storage backend
+### Custom storage backend
 
 By default, offsite backups go to Google Drive via the `spectre-backup:` rclone remote. To use a different backend:
 
@@ -295,19 +314,19 @@ RESTIC_REPOSITORY="rclone:wasabi:my-backup-bucket/workstation"
 RESTIC_REPOSITORY="s3:https://.../bucket/workstation"
 ```
 
-## Idempotency
+### Idempotency
 
 All operations are safe to run repeatedly:
 
-- `spectre-backup-install.sh` - Won't overwrite existing config, password, or initialized repo
-- `spectre-backup.sh` - Restic deduplicates; identical files stored only once
-- `spectre-backup-restore.sh` - Overwrites existing files with backed-up versions
-- `spectre-backup-verify.sh` - Read-only; no side effects
-- `spectre-backup-prune.sh` - Only removes snapshots matching unused retention criteria
+- `spectre-backup-install.sh`: won't overwrite existing config, password, or initialized repo
+- `spectre-backup.sh`: Restic deduplicates; identical files stored only once
+- `spectre-backup-restore.sh`: overwrites existing files with backed-up versions
+- `spectre-backup-verify.sh`: read-only; no side effects
+- `spectre-backup-prune.sh`: only removes snapshots matching unused retention criteria
 
 ## File layout (installed)
 
-```
+```text
 ~/.config/spectre-backup/          (workstation config)
 /etc/spectre-backup/               (server config)
 ~/.local/state/spectre-backup/     (logs, dumps, state)
@@ -325,7 +344,7 @@ All operations are safe to run repeatedly:
     spectre-backup-common.sh
 ```
 
-The installer itself is not copied to `~/.local/bin/`, run it from the repo checkout.
+The installer itself is not copied to `~/.local/bin/`; run it from the repo checkout.
 
 ## Testing
 
@@ -333,15 +352,18 @@ The installer itself is not copied to `~/.local/bin/`, run it from the repo chec
 ./tests/run-tests.sh
 ```
 
-The suite prints its own totals. It covers distro and role detection, config
-coverage for every role/distro combination, restic output parsing, snapshot
-tags, systemd units, naming guards (the old product name must not reappear),
-the legacy-install migration against synthetic fixtures (including ambiguous
-state, idempotent re-runs, and a broken `systemctl`), and shellcheck
-compliance.
+The suite prints its own totals. It covers distro and role detection, config coverage for every role/distro combination, restic output parsing, snapshot tags, systemd units, naming guards (the old product name must not reappear), the legacy-install migration against synthetic fixtures (including ambiguous state, idempotent re-runs, and a broken `systemctl`), and shellcheck compliance.
 
 CI runs the same suite on Ubuntu and Fedora for every push and pull request.
 
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make focused changes
+4. Run `./tests/run-tests.sh` and shellcheck before opening a PR
+5. Open a pull request
+
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
