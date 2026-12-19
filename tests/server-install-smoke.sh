@@ -110,11 +110,11 @@ mkdir -p /etc/spectre-backup /root/.config/rclone /tmp/spectre-smoke-offsite
 printf 'smoke-test-password\n' > /etc/spectre-backup/password
 chmod 600 /etc/spectre-backup/password
 
-# Offsite leg through rclone's alias backend, so no network or OAuth.
+# Offsite leg through rclone's local backend, so no network or OAuth.
 cat > /root/.config/rclone/rclone.conf <<'EOF'
 [spectre-backup]
-type = alias
-remote = /tmp/spectre-smoke-offsite
+type = local
+directory = /tmp/spectre-smoke-offsite
 EOF
 
 # --- Install as a server, non-interactively ---
