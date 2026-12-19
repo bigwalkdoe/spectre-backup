@@ -56,6 +56,14 @@ jobs:
         run: dnf install -y git ca-certificates
       - uses: actions/checkout@v5
       - name: Install dependencies
-        run: dnf install -y jq restic rclone ShellCheck findutils systemd sudo
+        run: dnf install -y jq restic rclone ShellCheck findutils systemd sudo curl
+      # restic 0.19.x breaks `rclone serve restic` (HTTP 500 retries); 0.17.3
+      # is the last known-good line for the rclone-backed offsite leg.
+      - name: Pin restic 0.17.3
+        run: |
+          curl -sL https://github.com/restic/restic/releases/download/v0.17.3/restic_0.17.3_linux_amd64.bz2 \
+            | bunzip2 > /usr/local/bin/restic
+          chmod +x /usr/local/bin/restic
+          restic version
       - name: Run server install smoke test
         run: ./tests/server-install-smoke.sh

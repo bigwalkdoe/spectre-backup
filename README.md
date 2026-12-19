@@ -1,6 +1,6 @@
 # spectre-backup
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: Proprietary](https://img.shields.io/badge/License-Proprietary-yellow.svg)](LICENSE)
 [![Tests](https://github.com/bigwalkdoe/spectre-backup/actions/workflows/tests.yml/badge.svg)](https://github.com/bigwalkdoe/spectre-backup/actions/workflows/tests.yml)
 [![Shell](https://img.shields.io/badge/Made_with-Bash-4EAA25?logo=gnubash&logoColor=white)](#testing)
 
@@ -366,8 +366,12 @@ CI runs the same suite on Ubuntu and Fedora for every push and pull request.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Proprietary. Copyright (c) 2026 bigwalkdoe. All rights reserved.
+No use, copy, modify, distribute, or sublicense rights are granted except
+under a commercial license agreement. Commercial licenses:
+https://arcvanti-devtools.fly.dev/catalog/
 
-## License
+## Commercial License
 
-Free to use locally. For supported/licensed use, get a license at [Arcvanti Devtools](https://arcvanti-devtools.fly.dev/catalog/) — or get the [Bundle](https://arcvanti-devtools.fly.dev/catalog/) for all tools.
+Evaluate locally. For supported/production use, get a commercial license at [Arcvanti Devtools](https://arcvanti-devtools.fly.dev/catalog/) — or get the [Bundle](https://arcvanti-devtools.fly.dev/catalog/) for all tools.
+
