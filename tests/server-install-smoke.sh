@@ -106,15 +106,20 @@ rm -rf /etc/spectre-backup \
        /etc/systemd/system/spectre-backup.service \
        /etc/systemd/system/spectre-backup.timer \
        /tmp/spectre-smoke-local /tmp/spectre-smoke-offsite
-mkdir -p /etc/spectre-backup /root/.config/rclone /tmp/spectre-smoke-offsite
+mkdir -p /etc/spectre-backup /tmp/spectre-smoke-offsite
 printf 'smoke-test-password\n' > /etc/spectre-backup/password
 chmod 600 /etc/spectre-backup/password
 
-# Offsite leg through rclone's local backend, so no network or OAuth.
-cat > /root/.config/rclone/rclone.conf <<'EOF'
+# Point rclone at a test-owned config so the offsite leg is deterministic
+# regardless of the container's HOME (CI containers can differ from /root).
+# Use the alias backend: local has no `directory` config key, which silently
+# resolved the remote to / and made `rclone serve restic` fail with HTTP 500.
+export RCLONE_CONFIG="$WORK/rclone.conf"
+mkdir -p "$(dirname "$RCLONE_CONFIG")"
+cat > "$RCLONE_CONFIG" <<'EOF'
 [spectre-backup]
-type = local
-directory = /tmp/spectre-smoke-offsite
+type = alias
+remote = /tmp/spectre-smoke-offsite
 EOF
 
 # --- Install as a server, non-interactively ---
