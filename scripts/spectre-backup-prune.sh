@@ -29,6 +29,16 @@ else
     exit 1
 fi
 
+# --- License (opt-in) ---
+if [ -f "$SCRIPT_DIR/license.sh" ]; then
+    . "$SCRIPT_DIR/license.sh"
+elif [ -f "$PROJECT_DIR/lib/license.sh" ]; then
+    . "$PROJECT_DIR/lib/license.sh"
+fi
+if type spectre_require_license >/dev/null 2>&1; then
+    spectre_require_license "spectre-backup" || exit 1
+fi
+
 detect_distro
 ROLE="${SPECTRE_BACKUP_ROLE:-$(detect_role)}"
 resolve_dirs

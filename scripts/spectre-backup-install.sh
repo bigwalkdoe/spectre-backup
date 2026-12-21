@@ -84,7 +84,16 @@ if [ "${DEBUG:-false}" = true ]; then set -x; fi
 INTERACTIVE=true
 [ -t 0 ] || INTERACTIVE=false
 
-# --- Detect distro ---
+# --- License (opt-in) ---
+if [ -f "$SCRIPT_DIR/license.sh" ]; then
+    . "$SCRIPT_DIR/license.sh"
+elif [ -f "$PROJECT_DIR/lib/license.sh" ]; then
+    . "$PROJECT_DIR/lib/license.sh"
+fi
+if type spectre_require_license >/dev/null 2>&1; then
+    spectre_require_license "spectre-backup" || exit 1
+fi
+
 detect_distro || exit 1
 info "Detected: $DISTRO_ID $DISTRO_VERSION_ID ($PKG_MANAGER)"
 
