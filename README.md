@@ -10,29 +10,29 @@ Encrypted, automated, versioned backup platform for Linux workstations and serve
 
 ## Contents
 
-- [Features](#features)
-- [Supported platforms](#supported-platforms)
-- [Architecture](#architecture)
-- [Requirements](#requirements)
-- [Quick start](#quick-start)
-- [Configuration](#configuration)
-- [Usage](#usage)
-- [Scheduled backups](#scheduled-backups)
-- [Troubleshooting](#troubleshooting)
-- [Disaster recovery](#disaster-recovery)
-- [Security](#security)
-- [Testing](#testing)
-- [Contributing](#contributing)
-- [License](#license)
+• [Features](#features)
+• [Supported platforms](#supported-platforms)
+• [Architecture](#architecture)
+• [Requirements](#requirements)
+• [Quick start](#quick-start)
+• [Configuration](#configuration)
+• [Usage](#usage)
+• [Scheduled backups](#scheduled-backups)
+• [Troubleshooting](#troubleshooting)
+• [Disaster recovery](#disaster-recovery)
+• [Security](#security)
+• [Testing](#testing)
+• [Contributing](#contributing)
+• [License](#license)
 
 ## Features
 
-- **Encrypted backups:** Restic repository encryption (AES-256).
-- **Dual repository design:** local full-scope repo + selective offsite sync.
-- **Automated scheduling:** systemd timer/service (user or system mode).
-- **Restore and verification:** snapshot restore, dry-run, integrity checks.
-- **Retention management:** automated prune policy.
-- **Role-aware install:** workstation and server modes for Fedora and Ubuntu.
+• **Encrypted backups:** Restic repository encryption (AES-256).
+• **Dual repository design:** local full-scope repo + selective offsite sync.
+• **Automated scheduling:** systemd timer/service (user or system mode).
+• **Restore and verification:** snapshot restore, dry-run, integrity checks.
+• **Retention management:** automated prune policy.
+• **Role-aware install:** workstation and server modes for Fedora and Ubuntu.
 
 ## Supported platforms
 
@@ -71,9 +71,9 @@ Dual-repository design: the local repository holds everything; the offsite repos
 
 ## Requirements
 
-- Fedora or Ubuntu
-- Google Drive account (or any rclone-supported storage)
-- `sudo` access for initial package installation
+• Fedora or Ubuntu
+• Google Drive account (or any rclone-supported storage)
+• `sudo` access for initial package installation
 
 ## Quick start
 
@@ -122,11 +122,11 @@ Config is selected by role and distro: `config/<role>/<distro>/`. Falls back to 
 
 All scripts accept `--help`, `--version`, `--quiet`, `--debug` (alias `--trace`), and `--env` (print resolved configuration).
 
-- `spectre-backup.sh`: `--health [--json]`, `--no-prune`, `--no-notify`, `--list`/`--list-local`, `--count`/`--count-local`, `--password-file=PATH`, `--role=R`, `--json`, `--trace`.
-- `spectre-backup-restore.sh`: `--list`, `--snapshot=<id>`, `--dry-run`, `--local`, `--yes`/`-y`, `--target=DIR`, `--verify`, `--password-file=PATH`.
-- `spectre-backup-verify.sh`: `--full`, `--json`, `--password-file=PATH`.
-- `spectre-backup-prune.sh`: `--dry-run`, `--no-notify`, `--json`, `--password-file=PATH`.
-- `spectre-backup-install.sh`: `--role=`, `--bin-only`, `--skip-test`, `--no-migrate`, `--force`, `--repo=URL`, `--quiet`, `--debug`.
+• `spectre-backup.sh`: `--health [--json]`, `--no-prune`, `--no-notify`, `--list`/`--list-local`, `--count`/`--count-local`, `--password-file=PATH`, `--role=R`, `--json`, `--trace`.
+• `spectre-backup-restore.sh`: `--list`, `--snapshot=<id>`, `--dry-run`, `--local`, `--yes`/`-y`, `--target=DIR`, `--verify`, `--password-file=PATH`.
+• `spectre-backup-verify.sh`: `--full`, `--json`, `--password-file=PATH`.
+• `spectre-backup-prune.sh`: `--dry-run`, `--no-notify`, `--json`, `--password-file=PATH`.
+• `spectre-backup-install.sh`: `--role=`, `--bin-only`, `--skip-test`, `--no-migrate`, `--force`, `--repo=URL`, `--quiet`, `--debug`.
 
 ### Manual backup
 
@@ -292,12 +292,12 @@ All logs are stored in `~/.local/state/spectre-backup/` (workstations) or `/root
 
 ## Security
 
-- No credentials are hard-coded in scripts
-- Restic repository password is stored in the config directory (chmod 600)
-- All data is encrypted with AES-256 before leaving your machine
-- Backup logs exclude sensitive content
-- Environment templates (`.env.example`) contain no secrets
-- The config directory holding the password is deliberately **excluded** from the offsite backup, so offsite storage access alone cannot unlock your backups
+• No credentials are hard-coded in scripts
+• Restic repository password is stored in the config directory (chmod 600)
+• All data is encrypted with AES-256 before leaving your machine
+• Backup logs exclude sensitive content
+• Environment templates (`.env.example`) contain no secrets
+• The config directory holding the password is deliberately **excluded** from the offsite backup, so offsite storage access alone cannot unlock your backups
 
 ### Custom storage backend
 
@@ -318,11 +318,11 @@ RESTIC_REPOSITORY="s3:https://.../bucket/workstation"
 
 All operations are safe to run repeatedly:
 
-- `spectre-backup-install.sh`: won't overwrite existing config, password, or initialized repo
-- `spectre-backup.sh`: Restic deduplicates; identical files stored only once
-- `spectre-backup-restore.sh`: overwrites existing files with backed-up versions
-- `spectre-backup-verify.sh`: read-only; no side effects
-- `spectre-backup-prune.sh`: only removes snapshots matching unused retention criteria
+• `spectre-backup-install.sh`: won't overwrite existing config, password, or initialized repo
+• `spectre-backup.sh`: Restic deduplicates; identical files stored only once
+• `spectre-backup-restore.sh`: overwrites existing files with backed-up versions
+• `spectre-backup-verify.sh`: read-only; no side effects
+• `spectre-backup-prune.sh`: only removes snapshots matching unused retention criteria
 
 ## File layout (installed)
 
@@ -373,7 +373,7 @@ https://arcvanti-devtools.fly.dev/catalog/
 
 ## Commercial License
 
-Evaluate locally. For supported/production use, get a commercial license at [Arcvanti Devtools](https://arcvanti-devtools.fly.dev/catalog/) — or get the [Bundle](https://arcvanti-devtools.fly.dev/catalog/) for all tools.
+Evaluate locally. For supported/production use, get a commercial license at [Arcvanti Devtools](https://arcvanti-devtools.fly.dev/catalog/): or get the [Bundle](https://arcvanti-devtools.fly.dev/catalog/) for all tools.
 
 ### Activate a license
 
