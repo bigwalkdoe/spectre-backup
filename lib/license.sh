@@ -3,7 +3,7 @@
 # Opt-in: set DEVTOOLS_ENFORCE=1 and DEVTOOLS_LICENSE_KEY to require a valid key.
 
 spectre_require_license() {
-  local product="${1:-spectre-k8s}"
+  local product="${1:-spectre-backup}"
   if [[ "${DEVTOOLS_ENFORCE:-0}" != "1" ]]; then
     return 0
   fi
